@@ -23,6 +23,12 @@ copyFileSync(new URL('src/.htaccess', import.meta.url), new URL('dist/.htaccess'
 for (const f of readdirSync(new URL('src/assets/fonts', import.meta.url)))
   copyFileSync(new URL(`src/assets/fonts/${f}`, import.meta.url), new URL(`dist/assets/fonts/${f}`, import.meta.url));
 
+// Zastavice za promenu jezika na manjim ekranima; naziv jezika ostaje u tekstu veze.
+const flags = {
+  sr: '<svg viewBox="0 0 45 30" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h45v30H0z"/><path fill="#c6363c" d="M0 0h45v10H0z"/><path fill="#0c4076" d="M0 10h45v10H0z"/></svg>',
+  en: '<svg viewBox="7.5 0 45 30" aria-hidden="true" focusable="false"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30"/><path stroke="#c8102e" stroke-width="4" clip-path="url(#uk)" d="m0 0 60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg>',
+};
+
 const path = (page, l) => (l === 'en' ? 'en/' : '') + page[l].file + '.html';
 const absolute = (page, l) => `${site.url}/${path(page, l)}`.replace(/index\.html$/, '');
 
@@ -74,7 +80,7 @@ for (const l of ['sr', 'en']) {
   <header class="side">
     <div class="rail">
     <a class="wordmark" href="index.html" aria-label="${t.homeLabel}">NATSHIELD</a>
-    <a class="language" href="${l === 'sr' ? 'en/' : '../'}${p[o].file}.html" lang="${t.otherLang}" hreflang="${t.otherLang}">${t.other}</a>
+    <a class="language" href="${l === 'sr' ? 'en/' : '../'}${p[o].file}.html" lang="${t.otherLang}" hreflang="${t.otherLang}">${flags[o]}<span>${t.other}</span></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">${t.menu}</button>
     <nav id="nav" aria-label="${t.nav}">
       <ul>
