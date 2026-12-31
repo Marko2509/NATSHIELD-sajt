@@ -33,15 +33,15 @@ const flags = {
 // Logotipi: širina i visina su stvarne dimenzije fajla, prikazana veličina je u site.css.
 const logos = {
   fund: { url: 'https://fondzanauku.gov.rs/', alt: { sr: 'Fond za nauku Republike Srbije', en: 'Science Fund of the Republic of Serbia' },
-          sr: ['fond-za-nauku-sr', 714, 176], en: ['fond-za-nauku-en', 750, 176] },
+          sr: ['fond-za-nauku-sr.webp', 714, 176], en: ['fond-za-nauku-en.webp', 750, 176] },
   faculty: { url: 'https://www.pharmacy.bg.ac.rs', alt: { sr: 'Farmaceutski fakultet Univerziteta u Beogradu', en: 'Faculty of Pharmacy, University of Belgrade' },
-             sr: ['farmaceutski-fakultet', 296, 66], en: ['farmaceutski-fakultet', 296, 66] },
+             sr: ['farmaceutski-fakultet.webp', 296, 66], en: ['farmaceutski-fakultet.webp', 296, 66] },
   pasteur: { url: 'https://www.pasteur.fr', alt: { sr: 'Institut Pasteur', en: 'Institut Pasteur' },
-             sr: ['institut-pasteur', 540, 200], en: ['institut-pasteur', 540, 200] },
+             sr: ['institut-pasteur.svg', 261, 103], en: ['institut-pasteur.svg', 261, 103] },
 };
 const logo = (id, l, root) => {
   const { url, alt, [l]: [file, w, h] } = logos[id];
-  return `<a class="logo logo-${id}" href="${url}"><img src="${root}assets/logos/${file}.webp" width="${w}" height="${h}" alt="${alt[l]}" loading="lazy"></a>`;
+  return `<a class="logo logo-${id}" href="${url}"><img src="${root}assets/logos/${file}" width="${w}" height="${h}" alt="${alt[l]}" loading="lazy"></a>`;
 };
 
 const path = (page, l) => (l === 'en' ? 'en/' : '') + page[l].file + '.html';
@@ -97,7 +97,7 @@ for (const l of ['sr', 'en']) {
     <div class="rail">
     <a class="wordmark" href="index.html" aria-label="${t.homeLabel}">NATSHIELD</a>
     <a class="language" href="${l === 'sr' ? 'en/' : '../'}${p[o].file}.html" lang="${t.otherLang}" hreflang="${t.otherLang}">${flags[o](root)}<span>${t.other}</span></a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">${t.menu}</button>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.menu}"><svg viewBox="0 0 24 18" aria-hidden="true" focusable="false"><path d="M1 2h22M1 9h22M1 16h22"/></svg></button>
     <nav id="nav" aria-label="${t.nav}">
       <ul>
 ${nav}

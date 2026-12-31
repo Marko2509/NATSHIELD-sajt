@@ -39,7 +39,8 @@ main:focus { outline: none; }
 .rail { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; padding: .625rem var(--gutter); border-bottom: 1px solid var(--rule); font-family: var(--sans); }
 .wordmark { color: var(--violet); font-size: 1.25rem; font-weight: 700; font-stretch: 110%; letter-spacing: .01em; text-decoration: none; padding-block: .5rem; margin-right: auto; }
 .language { padding: .625rem .75rem; font-size: 1rem; }
-.menu-button { display: none; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--violet); border-radius: 3px; background: #fff; color: var(--violet); font: 600 1rem/1.2 var(--sans); cursor: pointer; }
+.menu-button { display: none; place-items: center; width: 3rem; height: 2.75rem; padding: 0; border: 1px solid var(--violet); border-radius: 3px; background: #fff; color: var(--violet); cursor: pointer; }
+.menu-button svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.25; }
 .menu-button[aria-expanded="true"] { background: var(--violet); color: #fff; }
 .rail nav { flex: 0 0 100%; }
 .rail nav a { display: flex; align-items: center; min-height: 2.75rem; padding-block: .375rem; color: var(--ink); font-size: 1rem; line-height: 1.3; text-decoration: none; }
@@ -58,10 +59,9 @@ main:focus { outline: none; }
 @media (max-width: 24rem) {
   .rail { column-gap: .25rem; }
   .language { padding-inline: .375rem; }
-  .menu-button { padding-inline: .75rem; }
 }
 @media (scripting: enabled) and (max-width: 63.99rem) {
-  .menu-button { display: block; }
+  .menu-button { display: grid; }
   .menu-button[aria-expanded="false"] + nav { display: none; }
 }
 
@@ -109,8 +109,11 @@ footer p { max-width: 44em; }
 footer p + p { margin-top: .5rem; }
 .logo { display: inline-block; }
 .logo img { width: auto; height: 3.5rem; }
-.logo-pasteur img { height: 4.5rem; }
-.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; margin-top: 1.5rem; }
+.logo-pasteur img { height: 4rem; }
+/* Jedan red samo kada staju sva tri logotipa, inače jedan ispod drugog po sredini */
+footer { container-type: inline-size; }
+.logos { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; margin-top: 2rem; }
+@container (min-width: 47rem) { .logos { flex-direction: row; gap: 3rem; margin-top: 1.5rem; } }
 .section .logo { margin-bottom: 1rem; }
 
 /* Početna */
