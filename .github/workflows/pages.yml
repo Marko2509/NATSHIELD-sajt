@@ -1,6 +1,5 @@
 # Postavlja sajt na GitHub Pages posle svakog slanja na granu main.
-# Verzija za pregled dobija oznaku noindex, da je pretraživači ne prikazuju pre odobrenja.
-name: Pregled sajta
+name: Objavljivanje sajta
 on:
   push:
     branches: [main]
@@ -24,7 +23,6 @@ jobs:
         with:
           node-version: 20
       - run: node build.mjs
-      - run: find dist -name '*.html' -exec sed -i 's#<meta charset="utf-8">#&<meta name="robots" content="noindex">#' {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
