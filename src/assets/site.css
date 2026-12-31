@@ -55,6 +55,7 @@ main:focus { outline: none; }
   .language span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rail nav ul { columns: 14rem; column-gap: 1.5rem; padding-block: .5rem; }
   .rail nav li { break-inside: avoid; }
+  .rail nav a[aria-current]::before { order: 1; margin: 0 0 0 .625rem; }
 }
 @media (max-width: 24rem) {
   .rail { column-gap: .25rem; }
