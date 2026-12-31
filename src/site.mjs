@@ -48,9 +48,9 @@ export const ui = {
   sr: { lang: 'sr-Latn', skip: 'Pređi na sadržaj', menu: 'Meni', nav: 'Glavna navigacija', homeLabel: 'NATSHIELD, početna strana',
         other: 'English', otherLang: 'en', next: 'Sledeća stranica',
         fund: 'Projekat NATSHIELD finansira Fond za nauku Republike Srbije u okviru programa saradnje sa naučnom dijasporom.',
-        faculty: 'Farmaceutski fakultet Univerziteta u Beogradu', email: 'E-mail' },
+        email: 'E-mail' },
   en: { lang: 'en', skip: 'Skip to content', menu: 'Menu', nav: 'Main navigation', homeLabel: 'NATSHIELD, home page',
         other: 'Srpski', otherLang: 'sr-Latn', next: 'Next page',
         fund: 'NATSHIELD is funded by the Science Fund of the Republic of Serbia under its scientific diaspora collaboration programme.',
-        faculty: 'Faculty of Pharmacy, University of Belgrade', email: 'Email' },
+        email: 'Email' },
 };

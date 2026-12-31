@@ -9,7 +9,7 @@ const out = (p, s) => writeFileSync(new URL(`dist/${p}`, import.meta.url), s);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
 
-for (const d of ['dist/en', 'dist/assets/fonts']) mkdirSync(new URL(d, import.meta.url), { recursive: true });
+for (const d of ['dist/en', 'dist/assets/fonts', 'dist/assets/logos']) mkdirSync(new URL(d, import.meta.url), { recursive: true });
 
 const css = read('src/assets/site.css');
 const js = read('src/assets/site.js');
@@ -20,13 +20,28 @@ out('assets/site.js', js);
 out('assets/cells.svg', field);
 copyFileSync(new URL('src/assets/favicon.svg', import.meta.url), new URL('dist/assets/favicon.svg', import.meta.url));
 copyFileSync(new URL('src/.htaccess', import.meta.url), new URL('dist/.htaccess', import.meta.url));
-for (const f of readdirSync(new URL('src/assets/fonts', import.meta.url)))
-  copyFileSync(new URL(`src/assets/fonts/${f}`, import.meta.url), new URL(`dist/assets/fonts/${f}`, import.meta.url));
+for (const dir of ['fonts', 'logos'])
+  for (const f of readdirSync(new URL(`src/assets/${dir}`, import.meta.url)))
+    copyFileSync(new URL(`src/assets/${dir}/${f}`, import.meta.url), new URL(`dist/assets/${dir}/${f}`, import.meta.url));
 
 // Zastavice za promenu jezika na manjim ekranima; naziv jezika ostaje u tekstu veze.
 const flags = {
   sr: '<svg viewBox="0 0 45 30" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h45v30H0z"/><path fill="#c6363c" d="M0 0h45v10H0z"/><path fill="#0c4076" d="M0 10h45v10H0z"/></svg>',
   en: '<svg viewBox="7.5 0 45 30" aria-hidden="true" focusable="false"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30"/><path stroke="#c8102e" stroke-width="4" clip-path="url(#uk)" d="m0 0 60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/></svg>',
+};
+
+// Logotipi: širina i visina su stvarne dimenzije fajla, prikazana veličina je u site.css.
+const logos = {
+  fund: { url: 'https://fondzanauku.gov.rs/', alt: { sr: 'Fond za nauku Republike Srbije', en: 'Science Fund of the Republic of Serbia' },
+          sr: ['fond-za-nauku-sr', 714, 176], en: ['fond-za-nauku-en', 750, 176] },
+  faculty: { url: 'https://www.pharmacy.bg.ac.rs', alt: { sr: 'Farmaceutski fakultet Univerziteta u Beogradu', en: 'Faculty of Pharmacy, University of Belgrade' },
+             sr: ['farmaceutski-fakultet', 296, 66], en: ['farmaceutski-fakultet', 296, 66] },
+  pasteur: { url: 'https://www.pasteur.fr', alt: { sr: 'Institut Pasteur', en: 'Institut Pasteur' },
+             sr: ['institut-pasteur', 540, 200], en: ['institut-pasteur', 540, 200] },
+};
+const logo = (id, l, root) => {
+  const { url, alt, [l]: [file, w, h] } = logos[id];
+  return `<a class="logo logo-${id}" href="${url}"><img src="${root}assets/logos/${file}.webp" width="${w}" height="${h}" alt="${alt[l]}" loading="lazy"></a>`;
 };
 
 const path = (page, l) => (l === 'en' ? 'en/' : '') + page[l].file + '.html';
@@ -44,6 +59,7 @@ for (const l of ['sr', 'en']) {
     const body = read(`src/${l}/${m.file}.html`)
       .replace(/\{\{href:(\w+)\}\}/g, (_, id) => `${pages.find((x) => x.id === id)[l].file}.html`)
       .replace('{{cells}}', `${root}assets/cells.svg?v=${hash(field)}`)
+      .replace(/\{\{logo:(\w+)\}\}/g, (_, id) => logo(id, l, root))
       .replace('{{approach}}', () => approachFigure(l))
       .replace('{{envelope}}', () => envelopeFigure(l))
       .replace('{{email}}', site.email ? `<div><dt>${t.email}</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></dd></div>` : '')
@@ -95,8 +111,10 @@ ${next && !home ? `<p class="next"><a href="${next[l].file}.html"><span>${t.next
   </main>
   <footer>
     <p>${t.fund}</p>
-    <p><a href="https://www.pharmacy.bg.ac.rs">${t.faculty}</a></p>
-  </footer>
+${p.id === 'partners' ? '' : `    <ul class="logos">
+${Object.keys(logos).map((id) => `      <li>${logo(id, l, root)}</li>`).join('\n')}
+    </ul>
+`}  </footer>
 </body>
 </html>
 `);

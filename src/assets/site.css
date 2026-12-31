@@ -52,6 +52,8 @@ main:focus { outline: none; }
   .language svg { width: 1.875rem; outline: 1px solid var(--muted); }
   .language:hover svg { outline: 2px solid var(--violet); }
   .language span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .language[hreflang^="sr"] { align-content: center; gap: .1875rem; text-decoration: none; }
+  .language[hreflang^="sr"] span { position: static; width: auto; height: auto; clip-path: none; font-size: .8125rem; font-weight: 500; line-height: 1; }
   .rail nav ul { columns: 14rem; column-gap: 1.5rem; padding-block: .5rem; }
   .rail nav li { break-inside: avoid; }
 }
@@ -107,7 +109,11 @@ figcaption strong { color: var(--ink); font-weight: 650; }
 footer { padding: 1.75rem var(--gutter) 2.5rem; background: var(--tint); font: 400 1rem/1.5 var(--sans); }
 footer p { max-width: 44em; }
 footer p + p { margin-top: .5rem; }
-footer a { display: inline-block; padding-block: .25rem; }
+.logo { display: inline-block; }
+.logo img { width: auto; height: 3.5rem; }
+.logo-pasteur img { height: 4.5rem; }
+.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; margin-top: 1.5rem; }
+.section .logo { margin-bottom: 1rem; }
 
 /* Početna */
 .home { position: relative; }
