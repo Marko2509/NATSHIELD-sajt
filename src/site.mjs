@@ -3,8 +3,8 @@ export const site = {
   // Potvrđena službena adresa projekta. Dok je prazno, red „E-mail“ se ne prikazuje.
   email: '',
   // Konačna adresa sajta bez kose crte na kraju, npr. 'https://natshield.example.rs'.
-  // Kada je uneta, generišu se canonical i hreflang oznake i sitemap.xml.
-  url: '',
+  // Kada je uneta, generišu se canonical i hreflang oznake, sitemap.xml i robots.txt.
+  url: 'https://natshield.rs',
 };
 
 // Redosled određuje navigaciju i vezu „Sledeća stranica“.

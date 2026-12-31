@@ -13,7 +13,7 @@ Ne menjati fajlove u `dist/` ručno: sledeće pokretanje ih prepisuje.
 ## Obavezno pre objave
 
 - `src/site.mjs`, polje `email`: uneti potvrđenu adresu. Dok je prazno, red za e-mail se ne prikazuje.
-- `src/site.mjs`, polje `url`: uneti konačnu adresu sajta (canonical, hreflang i sitemap).
+- Kada tim odobri tekstove, iz `.github/workflows/pages.yml` ukloniti korak koji dodaje `noindex`. Do tada pretraživači ne prikazuju sajt.
 - Potvrditi zvanja i afilijacije, pa ukloniti napomenu na vrhu stranice tima.
 - Potvrditi obaveznu formulaciju zahvalnice Fonda i pravila za logotipe.
 - Stručno pregledati ilustracije i kratke opise uz njih (`src/figures.mjs`). Nisu deo dostavljenog teksta.

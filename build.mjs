@@ -121,6 +121,7 @@ ${Object.keys(logos).map((id) => `      <li>${logo(id, l, root)}</li>`).join('\n
   });
 }
 
+if (site.url) out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 if (site.url) out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.flatMap((p) => ['sr', 'en'].map((l) => `  <url><loc>${absolute(p, l)}</loc></url>`)).join('\n')}
