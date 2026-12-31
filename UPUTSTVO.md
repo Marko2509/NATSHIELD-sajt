@@ -10,14 +10,6 @@ Na server se postavlja **ceo sadržaj foldera `dist/`** (uključujući `.htacces
 
 Ne menjati fajlove u `dist/` ručno: sledeće pokretanje ih prepisuje.
 
-## Obavezno pre objave
-
-- `src/site.mjs`, polje `email`: uneti potvrđenu adresu. Dok je prazno, red za e-mail se ne prikazuje.
-- Potvrditi zvanja i afilijacije, pa ukloniti napomenu na vrhu stranice tima.
-- Potvrditi obaveznu formulaciju zahvalnice Fonda i pravila za logotipe.
-- Stručno pregledati ilustracije i kratke opise uz njih (`src/figures.mjs`). Nisu deo dostavljenog teksta.
-- Proći ostatak interne kontrolne liste iz izvornog dokumenta.
-
 ## Nova vest
 
 U `src/sr/aktivnosti.html` i `src/en/activities.html`, u odeljku Novosti / News, zameniti postojeći pasus:
