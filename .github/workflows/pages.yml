@@ -23,9 +23,14 @@ jobs:
         with:
           node-version: 20
       - run: node build.mjs
+      - run: node indexnow.mjs uporedi
+        continue-on-error: true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+      # Greška pri obaveštavanju pretraživača ne prekida objavljivanje sajta.
+      - run: node indexnow.mjs posalji
+        continue-on-error: true

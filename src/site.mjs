@@ -5,6 +5,8 @@ export const site = {
   // Konačna adresa sajta bez kose crte na kraju, npr. 'https://natshield.example.rs'.
   // Kada je uneta, generišu se canonical i hreflang oznake, sitemap.xml i robots.txt.
   url: 'https://natshield.rs',
+  // IndexNow ključ. Po pravilima je javan i objavljuje se kao /<ključ>.txt.
+  indexNowKey: 'f456388de785903899a8f8f825b49d21',
 };
 
 // Redosled određuje navigaciju i vezu „Sledeća stranica“.
